@@ -1126,6 +1126,12 @@
         "bcharge":"Battery Charge",
         "timeleft":"Time Left"
     },
+    "apibutton": {
+        "trigger": "Trigger",
+        "calling": "Calling...",
+        "failed": "Failed",
+        "confirm": "Are you sure you want to trigger this API call?"
+    },
     "karakeep": {
         "bookmarks": "Bookmarks",
         "favorites": "Favorites",

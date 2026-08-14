@@ -1,5 +1,6 @@
 import adguard from "./adguard/widget";
 import apcups from "./apcups/widget";
+import apibutton from "./apibutton/widget";
 import arcane from "./arcane/widget";
 import argocd from "./argocd/widget";
 import atsumeru from "./atsumeru/widget";
@@ -76,6 +77,7 @@ import minecraft from "./minecraft/widget";
 import miniflux from "./miniflux/widget";
 import mjpeg from "./mjpeg/widget";
 import moonraker from "./moonraker/widget";
+import multiiframe from "./multiiframe/widget";
 import mylar from "./mylar/widget";
 import myspeed from "./myspeed/widget";
 import navidrome from "./navidrome/widget";
@@ -161,6 +163,7 @@ import zabbix from "./zabbix/widget";
 const widgets = {
   adguard,
   apcups,
+  apibutton,
   arcane,
   argocd,
   atsumeru,
@@ -239,6 +242,7 @@ const widgets = {
   mikrotik,
   mjpeg,
   moonraker,
+  multiiframe,
   mylar,
   myspeed,
   navidrome,

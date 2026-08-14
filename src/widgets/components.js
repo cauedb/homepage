@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 const components = {
   adguard: dynamic(() => import("./adguard/component")),
   apcups: dynamic(() => import("./apcups/component")),
+  apibutton: dynamic(() => import("./apibutton/component")),
   arcane: dynamic(() => import("./arcane/component")),
   argocd: dynamic(() => import("./argocd/component")),
   atsumeru: dynamic(() => import("./atsumeru/component")),
@@ -85,6 +86,7 @@ const components = {
   mikrotik: dynamic(() => import("./mikrotik/component")),
   mjpeg: dynamic(() => import("./mjpeg/component")),
   moonraker: dynamic(() => import("./moonraker/component")),
+  multiiframe: dynamic(() => import("./multiiframe/component")),
   mylar: dynamic(() => import("./mylar/component")),
   myspeed: dynamic(() => import("./myspeed/component")),
   navidrome: dynamic(() => import("./navidrome/component")),

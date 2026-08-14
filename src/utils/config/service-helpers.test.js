@@ -371,6 +371,87 @@ describe("utils/config/service-helpers", () => {
     expect(widgets.find((w) => w.type === "lubelogger")).toEqual(expect.objectContaining({ vehicleID: 12 }));
   });
 
+  it("cleanServiceGroups applies widget-type specific mappings for apibutton and multiiframe", async () => {
+    const mod = await import("./service-helpers");
+    const { cleanServiceGroups } = mod;
+
+    const rawGroups = [
+      {
+        name: "Core",
+        services: [
+          {
+            name: "svc",
+            weight: 100,
+            widgets: [
+              {
+                type: "apibutton",
+                url: "http://internal.example.com/restart",
+                method: "POST",
+                label: "Restart",
+                confirm: "true",
+                confirmText: "Are you sure?",
+                resetAfter: "3000",
+                username: "user",
+                password: "pass",
+              },
+              {
+                type: "multiiframe",
+                tabs: [
+                  { name: "Tab 1", src: "https://one.example.com" },
+                  { name: "Tab 2", src: "https://two.example.com" },
+                ],
+                defaultTab: "1",
+                allowFullscreen: true,
+                allowPolicy: "geolocation",
+                allowScrolling: "no",
+                classes: "x",
+                loadingStrategy: "lazy",
+                referrerPolicy: "no-referrer",
+                refreshInterval: 1000,
+              },
+            ],
+          },
+        ],
+        groups: [],
+      },
+    ];
+
+    const cleaned = cleanServiceGroups(rawGroups);
+    const widgets = cleaned[0].services[0].widgets;
+
+    const apibutton = widgets.find((w) => w.type === "apibutton");
+    expect(apibutton).toEqual(
+      expect.objectContaining({
+        method: "POST",
+        label: "Restart",
+        confirm: true,
+        confirmText: "Are you sure?",
+        resetAfter: 3000,
+      }),
+    );
+    // server-only secrets must never reach the browser-facing widget config
+    expect(apibutton.url).toBeUndefined();
+    expect(apibutton.username).toBeUndefined();
+    expect(apibutton.password).toBeUndefined();
+
+    expect(widgets.find((w) => w.type === "multiiframe")).toEqual(
+      expect.objectContaining({
+        tabs: [
+          { name: "Tab 1", src: "https://one.example.com" },
+          { name: "Tab 2", src: "https://two.example.com" },
+        ],
+        defaultTab: 1,
+        allowFullscreen: true,
+        allowPolicy: "geolocation",
+        allowScrolling: "no",
+        classes: "x",
+        loadingStrategy: "lazy",
+        referrerPolicy: "no-referrer",
+        refreshInterval: 1000,
+      }),
+    );
+  });
+
   it("cleanServiceGroups removes calendar integration urls from frontend widget payload", async () => {
     const mod = await import("./service-helpers");
     const { cleanServiceGroups } = mod;

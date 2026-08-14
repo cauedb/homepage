@@ -34,6 +34,7 @@ nav:
           - widgets/services/index.md
           - widgets/services/adguard-home.md
           - widgets/services/apcups.md
+          - widgets/services/apibutton.md
           - widgets/services/arcane.md
           - widgets/services/argocd.md
           - widgets/services/atsumeru.md
@@ -111,6 +112,7 @@ nav:
           - widgets/services/miniflux.md
           - widgets/services/mjpeg.md
           - widgets/services/moonraker.md
+          - widgets/services/multiiframe.md
           - widgets/services/mylar.md
           - widgets/services/myspeed.md
           - widgets/services/navidrome.md

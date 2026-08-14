@@ -260,6 +260,12 @@ export function cleanServiceGroups(groups) {
           highlight,
           type,
 
+          // apibutton
+          confirm,
+          confirmText,
+          label,
+          resetAfter,
+
           // arcane
           env,
 
@@ -375,6 +381,10 @@ export function cleanServiceGroups(groups) {
           fit,
           stream,
 
+          // multiiframe
+          defaultTab,
+          tabs,
+
           // openmediavault
           method,
 
@@ -472,6 +482,14 @@ export function cleanServiceGroups(groups) {
           }
         }
 
+        if (type === "apibutton") {
+          if (method) widget.method = method;
+          if (label) widget.label = label;
+          if (confirm !== undefined) widget.confirm = !!JSON.parse(confirm);
+          if (confirmText) widget.confirmText = confirmText;
+          if (resetAfter !== undefined) widget.resetAfter = parseInt(resetAfter, 10);
+        }
+
         if (type === "azuredevops") {
           if (userEmail) widget.userEmail = userEmail;
           if (repositoryId) widget.repositoryId = repositoryId;
@@ -523,6 +541,17 @@ export function cleanServiceGroups(groups) {
         }
         if (type === "iframe") {
           if (src) widget.src = src;
+          if (classes) widget.classes = classes;
+          if (referrerPolicy) widget.referrerPolicy = referrerPolicy;
+          if (allowPolicy) widget.allowPolicy = allowPolicy;
+          if (allowFullscreen) widget.allowFullscreen = allowFullscreen;
+          if (loadingStrategy) widget.loadingStrategy = loadingStrategy;
+          if (allowScrolling) widget.allowScrolling = allowScrolling;
+          if (refreshInterval) widget.refreshInterval = refreshInterval;
+        }
+        if (type === "multiiframe") {
+          if (Array.isArray(tabs)) widget.tabs = tabs;
+          if (defaultTab !== undefined) widget.defaultTab = parseInt(defaultTab, 10);
           if (classes) widget.classes = classes;
           if (referrerPolicy) widget.referrerPolicy = referrerPolicy;
           if (allowPolicy) widget.allowPolicy = allowPolicy;
