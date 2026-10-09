@@ -385,6 +385,10 @@ export function cleanServiceGroups(groups) {
           defaultTab,
           tabs,
 
+          // notepad
+          text,
+          wrap,
+
           // openmediavault
           method,
 
@@ -559,6 +563,11 @@ export function cleanServiceGroups(groups) {
           if (loadingStrategy) widget.loadingStrategy = loadingStrategy;
           if (allowScrolling) widget.allowScrolling = allowScrolling;
           if (refreshInterval) widget.refreshInterval = refreshInterval;
+        }
+        if (type === "notepad") {
+          if (typeof text === "string") widget.text = text;
+          if (wrap !== undefined) widget.wrap = !!JSON.parse(wrap);
+          if (classes) widget.classes = classes;
         }
         if (["deluge", "qbittorrent"].includes(type)) {
           if (enableLeechProgress !== undefined) widget.enableLeechProgress = JSON.parse(enableLeechProgress);

@@ -371,7 +371,7 @@ describe("utils/config/service-helpers", () => {
     expect(widgets.find((w) => w.type === "lubelogger")).toEqual(expect.objectContaining({ vehicleID: 12 }));
   });
 
-  it("cleanServiceGroups applies widget-type specific mappings for apibutton and multiiframe", async () => {
+  it("cleanServiceGroups applies widget-type specific mappings for apibutton, multiiframe and notepad", async () => {
     const mod = await import("./service-helpers");
     const { cleanServiceGroups } = mod;
 
@@ -408,6 +408,12 @@ describe("utils/config/service-helpers", () => {
                 loadingStrategy: "lazy",
                 referrerPolicy: "no-referrer",
                 refreshInterval: 1000,
+              },
+              {
+                type: "notepad",
+                text: "line one\nline two",
+                wrap: "false",
+                classes: "h-20",
               },
             ],
           },
@@ -448,6 +454,14 @@ describe("utils/config/service-helpers", () => {
         loadingStrategy: "lazy",
         referrerPolicy: "no-referrer",
         refreshInterval: 1000,
+      }),
+    );
+
+    expect(widgets.find((w) => w.type === "notepad")).toEqual(
+      expect.objectContaining({
+        text: "line one\nline two",
+        wrap: false,
+        classes: "h-20",
       }),
     );
   });

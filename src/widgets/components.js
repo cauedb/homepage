@@ -94,6 +94,7 @@ const components = {
   netdata: dynamic(() => import("./netdata/component")),
   nextcloud: dynamic(() => import("./nextcloud/component")),
   nextdns: dynamic(() => import("./nextdns/component")),
+  notepad: dynamic(() => import("./notepad/component")),
   npm: dynamic(() => import("./npm/component")),
   ntfy: dynamic(() => import("./ntfy/component")),
   nzbget: dynamic(() => import("./nzbget/component")),

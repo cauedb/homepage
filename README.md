@@ -27,6 +27,17 @@
   <a href="https://paypal.me/phelpsben" title="Donate"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/benphelps"></a>
 </p>
 
+## About This Fork
+
+This is a personalized fork of [gethomepage/homepage](https://github.com/gethomepage/homepage) with a few extra widgets aimed at custom/self-hosted APIs and multi-page dashboards:
+
+- **[Custom API](docs/widgets/services/customapi.md)** (`customapi`, upstream) - fetch and display data from any self-hosted or third-party API.
+- **[API Button](docs/widgets/services/apibutton.md)** (`apibutton`, new) - a clickable widget that calls any API endpoint with any HTTP method and shows the resulting HTTP status.
+- **[Multi iFrame](docs/widgets/services/multiiframe.md)** (`multiiframe`, new) - a single iframe with tab buttons above it, so you can flip between several pages without leaving the dashboard.
+- **[Notepad](docs/widgets/services/notepad.md)** (`notepad`, new) - a plain, selectable block of multi-line text for notes, snippets, passwords, etc.
+
+See [WIDGETS.md](WIDGETS.md) for a full, offline-browsable index of every widget in this fork.
+
 # Features
 
 With features like quick search, bookmarks, weather support, a wide range of integrations and widgets, an elegant and modern design, and a focus on performance, Homepage is your ideal start to the day and a handy companion throughout it.
@@ -47,7 +58,7 @@ Homepage has built-in support for Docker, and can automatically discover and add
 
 ## Service Widgets
 
-Homepage also has support for hundreds of 3rd-party services, including all popular \*arr apps, and most popular self-hosted apps. Some examples include: Radarr, Sonarr, Lidarr, Bazarr, Ombi, Tautulli, Plex, Jellyfin, Emby, Transmission, qBittorrent, Deluge, Jackett, NZBGet, SABnzbd, etc. As well as service integrations, Homepage also has a number of information providers, sourcing information from a variety of external 3rd-party APIs. See the [Service](https://gethomepage.dev/widgets/) page for more information.
+Homepage also has support for hundreds of 3rd-party services, including all popular \*arr apps, and most popular self-hosted apps. Some examples include: Radarr, Sonarr, Lidarr, Bazarr, Ombi, Tautulli, Plex, Jellyfin, Emby, Transmission, qBittorrent, Deluge, Jackett, NZBGet, SABnzbd, etc. As well as service integrations, Homepage also has a number of information providers, sourcing information from a variety of external 3rd-party APIs. See the [Service](https://gethomepage.dev/widgets/) page for more information, or [WIDGETS.md](WIDGETS.md) for an offline index of every widget in this fork.
 
 ## Information Widgets
 
